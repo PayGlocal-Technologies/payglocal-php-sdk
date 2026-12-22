@@ -18,8 +18,9 @@ use Jose\Component\Signature\JWSLoader;
 
 $params = $_POST;
 
+// Escape before echoing: the POST body is attacker-controlled, so raw output is reflected XSS.
 echo '<pre>';
-print_r($params);
+echo htmlspecialchars(print_r($params, true), ENT_QUOTES, 'UTF-8');
 echo '</pre>';
 
 $token = $params['x-gl-token'];
@@ -67,7 +68,7 @@ if ($isVerified) {
     $payload = json_decode($jws->getPayload(), true);
 
     echo '<pre>';
-    print_r($payload);
+    echo htmlspecialchars(print_r($payload, true), ENT_QUOTES, 'UTF-8');
     echo '</pre>';
 
     if (isset($payload['status']) && $payload['status'] == 'SENT_FOR_CAPTURE') {
